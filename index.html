@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Tetris</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel board-panel">
+        <div class="panel-header">
+          <h1>Simple Tetris</h1>
+          <div class="header-actions">
+            <button id="pause-button" type="button">Pause</button>
+            <button id="undo-button" type="button">Undo</button>
+            <button id="restart-button" type="button">Restart</button>
+          </div>
+        </div>
+        <div class="board-frame">
+          <canvas id="board-canvas" width="300" height="600" aria-label="Tetris board"></canvas>
+          <div id="overlay-message" class="overlay-message hidden"></div>
+        </div>
+      </section>
+
+      <aside class="panel sidebar">
+        <section class="stat-card">
+          <h2>Game Setup</h2>
+          <label class="field-label" for="difficulty-select">Difficulty</label>
+          <select id="difficulty-select">
+            <option value="EASY" selected>Easy (1.0s)</option>
+            <option value="MEDIUM">Medium (0.8s)</option>
+            <option value="HARD">Hard (0.5s)</option>
+            <option value="EXTREME">Extremely Hard (0.2s)</option>
+          </select>
+
+          <label class="field-label" for="undo-limit-input">Undo Limit</label>
+          <input id="undo-limit-input" type="number" min="0" max="20" step="1" value="5" />
+        </section>
+
+        <section class="stat-card">
+          <h2>Score</h2>
+          <div id="score-value" class="stat-value">0</div>
+        </section>
+
+        <section class="stat-card">
+          <h2>Multiplier</h2>
+          <div id="multiplier-value" class="stat-value">1x</div>
+        </section>
+
+        <section class="stat-card">
+          <h2>Status</h2>
+          <ul class="status-list">
+            <li><span>Game State</span><strong id="game-state-value">Running</strong></li>
+            <li><span>Speed</span><strong id="speed-value">Easy (1.0s)</strong></li>
+            <li><span>Pauses Left</span><strong id="pause-remaining-value">3</strong></li>
+            <li><span>Undos Left</span><strong id="undo-remaining-value">5</strong></li>
+          </ul>
+        </section>
+
+        <section class="stat-card">
+          <h2>Next Piece</h2>
+          <canvas id="next-canvas" width="120" height="120" aria-label="Next piece preview"></canvas>
+        </section>
+
+        <section class="stat-card controls-card">
+          <h2>Controls</h2>
+          <ul>
+            <li><span>Left</span><code>Left Arrow</code></li>
+            <li><span>Right</span><code>Right Arrow</code></li>
+            <li><span>Hard Drop</span><code>Down Arrow</code></li>
+            <li><span>Rotate CW</span><code>J</code></li>
+            <li><span>Rotate CCW</span><code>K</code></li>
+            <li><span>Pause</span><code>P</code></li>
+            <li><span>Resume</span><code>R</code></li>
+            <li><span>Undo</span><code>U</code></li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <div id="blackout-overlay" class="blackout-overlay hidden" aria-hidden="true">
+      <div class="blackout-card">
+        <p class="blackout-kicker">Screen Blacked Out</p>
+        <h2>Paused</h2>
+        <p id="blackout-detail" class="blackout-detail">The game is frozen until you resume.</p>
+        <button id="resume-button" type="button">Resume Game</button>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
